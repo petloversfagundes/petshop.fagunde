@@ -67,17 +67,220 @@ input,select{width:100%;padding:12px;border:1px solid #aaa;border-radius:8px;fon
 .row2{display:flex;gap:6px}
 .pubbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
 @media(max-width:500px){.produtos{gap:10px}.container{padding:12px}.info{padding:9px}.nome{font-size:14px}.preco{font-size:16px}.whatsapp{padding:12px;font-size:14px}}
+
+/* =====================================================
+   VISUAL MELHORADO + ANIMAÇÕES (somente CSS adicionado)
+   ===================================================== */
+:root{--verde:#0b4f5c;--verde2:#1a9aae;--laranja:#f2a93b}
+html{scroll-behavior:smooth}
+
+@keyframes subir{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes descer{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes aparecer{from{opacity:0}to{opacity:1}}
+@keyframes pulsar{0%{box-shadow:0 4px 14px rgba(37,211,102,.35),0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 4px 14px rgba(37,211,102,.35),0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 4px 14px rgba(37,211,102,.35),0 0 0 0 rgba(37,211,102,0)}}
+@keyframes anel{0%{box-shadow:0 3px 12px rgba(0,0,0,.28),0 0 0 0 rgba(26,154,174,.6)}70%{box-shadow:0 3px 12px rgba(0,0,0,.28),0 0 0 16px rgba(26,154,174,0)}100%{box-shadow:0 3px 12px rgba(0,0,0,.28),0 0 0 0 rgba(26,154,174,0)}}
+@keyframes tremer{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes brilho{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+
+body{
+  background:linear-gradient(180deg,#dff1f4 0%,#f6f3ec 40%,#f5f5f5 100%) fixed;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+
+/* Título e subtítulo */
+h1{
+  font-size:34px;letter-spacing:.5px;
+  background:linear-gradient(90deg,#0b4f5c,#1a9aae,#0b4f5c);background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  animation:descer .7s ease both,brilho 6s linear infinite;
+}
+.subtitulo{animation:descer .8s ease .1s both;line-height:1.5}
+
+/* Abas */
+.abas{animation:subir .6s ease .15s both}
+.abas button{
+  background:#fff;color:#0b4f5c;box-shadow:0 2px 8px rgba(0,0,0,.08);
+  transition:transform .2s ease,background .25s ease,color .25s ease,box-shadow .25s ease;
+}
+.abas button:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(11,79,92,.18)}
+.abas button:active{transform:scale(.97)}
+.abas button.on{background:linear-gradient(135deg,#0b4f5c,#1a9aae);color:#fff;box-shadow:0 6px 16px rgba(11,79,92,.35)}
+
+/* Troca de abas suave */
+#loja,#banho,#admin{animation:aparecer .45s ease}
+
+/* Busca e filtros */
+.filtros{animation:subir .6s ease .2s both}
+input,select{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+input:focus,select:focus{outline:none;border-color:#1a9aae;box-shadow:0 0 0 4px rgba(26,154,174,.18)}
+
+/* Produtos */
+.produto,.card,.formulario,.serv-card{
+  border:1px solid rgba(11,79,92,.06);
+  box-shadow:0 4px 14px rgba(11,79,92,.08);
+}
+.produto{
+  animation:subir .5s ease both;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.produto:nth-child(2n){animation-delay:.07s}
+.produto:nth-child(3n){animation-delay:.12s}
+.produto:nth-child(4n){animation-delay:.17s}
+.produto:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(11,79,92,.18)}
+.foto{background:linear-gradient(135deg,#e6f4f6,#fdf3e1)}
+.foto img{transition:transform .5s ease}
+.produto:hover .foto img{transform:scale(1.08)}
+.sem-foto{transition:transform .3s ease}
+.produto:hover .sem-foto{transform:scale(1.2) rotate(-6deg)}
+.preco{color:#0b4f5c}
+
+/* Botões + e − */
+.quantidade button{
+  background:linear-gradient(135deg,#0b4f5c,#1a9aae);
+  box-shadow:0 3px 8px rgba(11,79,92,.3);
+  transition:transform .15s ease,box-shadow .2s ease;
+}
+.quantidade button:hover{transform:scale(1.12);box-shadow:0 5px 12px rgba(11,79,92,.4)}
+.quantidade button:active{transform:scale(.88)}
+.quantidade span{min-width:26px;text-align:center}
+
+/* Cartões e formulário */
+.card,.formulario{animation:subir .55s ease both}
+.formulario h2,.card h2{color:#0b4f5c}
+.opcao{
+  border:2px solid transparent;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.opcao:hover{transform:translateY(-2px);background:#e8f5f7}
+.opcao:has(input:checked){background:#e1f3f6;border-color:#1a9aae;box-shadow:0 4px 10px rgba(26,154,174,.2)}
+.pix-info{animation:subir .4s ease both;box-shadow:0 3px 10px rgba(8,117,43,.12)}
+#trocoArea,#enderecoArea{animation:aparecer .4s ease}
+.erro:not(:empty){animation:tremer .45s ease}
+
+/* Serviços de banho e tosa */
+.serv-card{transition:transform .3s ease,box-shadow .3s ease}
+.serv-card:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 12px 24px rgba(11,79,92,.18)}
+.serv-card img{transition:transform .5s ease}
+.serv-card:hover img{transform:scale(1.07)}
+.serv-card{overflow:hidden}
+.serv-card:nth-child(2n){animation:subir .5s ease .08s both}
+.serv-card:nth-child(2n+1){animation:subir .5s ease both}
+
+/* Botões gerais */
+.btn,.whatsapp{
+  transition:transform .2s ease,box-shadow .25s ease,filter .2s ease;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.btn:hover,.whatsapp:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.btn:active,.whatsapp:not(:disabled):active{transform:scale(.96)}
+.whatsapp:not(:disabled){animation:pulsar 2s infinite}
+.btn.azul{background:linear-gradient(135deg,#0b4f5c,#1a9aae)}
+
+/* Barra de total fixa */
+.resumo{
+  background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 -6px 20px rgba(11,79,92,.12);
+  border-top:1px solid rgba(11,79,92,.1);
+  animation:subir .6s ease .3s both;
+}
+.total strong{color:#0b4f5c;transition:transform .25s ease}
+
+/* Bolinha de atalho */
+.atalho-dados{
+  background:linear-gradient(135deg,#0b4f5c,#1a9aae);
+  animation:anel 2.4s infinite;
+  transition:filter .2s ease;
+}
+.atalho-dados:hover{filter:brightness(1.12)}
+
+/* Rodapé */
+.rodape a{transition:color .2s ease,opacity .2s ease}
+.rodape a:hover{color:#0b4f5c;opacity:.85}
+
+/* Área do lojista */
+.ap{transition:background .2s ease}
+.ap:hover{background:#f4fafb}
+
+/* Bolinha de "online" no topo */
+@keyframes online-pulso{0%{box-shadow:0 0 0 0 rgba(37,211,102,.7)}70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.status-online{display:flex;align-items:center;justify-content:center;gap:7px;width:fit-content;margin:0 auto 10px;padding:5px 14px;background:#fff;border-radius:999px;box-shadow:0 2px 8px rgba(11,79,92,.12);font-size:13px;font-weight:bold;color:#1a8a46;animation:descer .7s ease .05s both}
+.bolinha-online{width:11px;height:11px;border-radius:50%;background:#25D366;animation:online-pulso 1.8s infinite}
+
+/* ===== 1. Faixa de destaque no topo ===== */
+@keyframes pata1{0%,100%{transform:rotate(-18deg) translateY(0)}50%{transform:rotate(-10deg) translateY(10px)}}
+@keyframes pata2{0%,100%{transform:rotate(14deg) translateY(0)}50%{transform:rotate(6deg) translateY(-10px)}}
+.faixa{position:relative;overflow:hidden;margin:0 0 18px;padding:26px 18px 20px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(135deg,#0b4f5c 0%,#137a8c 55%,#1a9aae 100%);box-shadow:0 10px 26px rgba(11,79,92,.3);animation:descer .7s ease both}
+.faixa::before{content:"🐾 🐾";position:absolute;left:-6px;top:-8px;font-size:62px;line-height:1;opacity:.14;pointer-events:none;animation:pata1 6s ease-in-out infinite}
+.faixa::after{content:"🐾 🐾 🐾";position:absolute;right:-10px;bottom:-14px;font-size:70px;line-height:1;opacity:.14;pointer-events:none;animation:pata2 7s ease-in-out infinite}
+.faixa>*{position:relative;z-index:1}
+.faixa h1{margin:0 0 12px;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25);animation:descer .7s ease both}
+.faixa .subtitulo{margin:12px 0 0;color:rgba(255,255,255,.93)}
+.faixa-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.faixa-chips .status-online{margin:0}
+.aviso-entrega{display:flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);font-size:13px;font-weight:bold;color:#fff;animation:descer .7s ease .15s both}
+@media(max-width:500px){.faixa h1{font-size:27px}.faixa{padding:22px 14px 18px}}
+
+/* ===== 2. Botões de categoria com rolagem lateral ===== */
+.filtros #cat{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 -2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;animation:subir .6s ease .25s both}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;padding:9px 15px;border:none;border-radius:999px;background:#fff;color:#0b4f5c;font-size:14px;font-weight:bold;white-space:nowrap;cursor:pointer;box-shadow:0 2px 8px rgba(11,79,92,.12);transition:transform .2s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
+.chip:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(11,79,92,.2)}
+.chip:active{transform:scale(.95)}
+.chip.on{background:linear-gradient(135deg,#0b4f5c,#1a9aae);color:#fff;box-shadow:0 6px 16px rgba(11,79,92,.35)}
+
+/* ===== 3 e 5. Selo Pix e preço em destaque nos cartões ===== */
+.foto::after{content:"💚 Pix";position:absolute;top:8px;left:8px;z-index:2;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.93);color:#08752b;font-size:11px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,.15);pointer-events:none}
+.preco{display:inline-block;padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,#fff4dc,#ffe3a8);color:#0b4f5c;box-shadow:0 2px 6px rgba(242,169,59,.25)}
+.quantidade span{display:inline-block}
+@keyframes toque{0%{transform:scale(1)}40%{transform:scale(.78)}100%{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.4)}100%{transform:scale(1)}}
+.quantidade button.toque{animation:toque .3s ease}
+.quantidade span.pop{animation:pop .35s ease}
+
+/* ===== 4. Carrinho com pulo e contador ===== */
+@keyframes pulo{0%{transform:scale(1)}30%{transform:scale(1.4) rotate(-14deg) translateY(-4px)}60%{transform:scale(.9) rotate(8deg)}100%{transform:scale(1)}}
+.emoji-carrinho{display:inline-block}
+.emoji-carrinho.pulo{animation:pulo .5s ease}
+.badge-carrinho{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;padding:0 6px;display:none;align-items:center;justify-content:center;border-radius:999px;background:#e53935;color:#fff;border:2px solid #fff;font-size:12px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.badge-carrinho.on{display:flex}
+.badge-carrinho.pop{animation:pop .4s ease}
+
+/* ===== 6. Banho e tosa ===== */
+.aviso-banho{display:flex;gap:12px;align-items:center;margin-bottom:12px;padding:14px 16px;border-radius:15px;background:#e8f5f7;border:1px solid rgba(11,79,92,.12);border-left:6px solid #1a9aae;color:#0b4f5c;line-height:1.5;box-shadow:0 4px 14px rgba(11,79,92,.08);animation:subir .5s ease both}
+.aviso-banho small{color:#4d7a84}
+.aviso-banho-ico{font-size:30px}
+.serv-sem-foto{font-size:44px;background:linear-gradient(135deg,#e6f4f6,#fdf3e1)}
+.serv-card:hover .serv-sem-foto{animation:pulo .6s ease}
+
+/* ===== 7. Rodapé com endereço, horário e WhatsApp ===== */
+.rodape-info{margin-top:30px;padding:22px 18px;border-radius:20px;text-align:center;color:#fff;background:linear-gradient(135deg,#0b4f5c,#137a8c);box-shadow:0 10px 26px rgba(11,79,92,.25);animation:subir .6s ease both}
+.rodape-nome{font-size:20px;font-weight:bold;margin-bottom:8px}
+.rodape-linha{margin:4px 0;font-size:14px;color:rgba(255,255,255,.92)}
+.btn-wa-rodape{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#25D366;color:#063b1c;font-weight:bold;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .2s ease,box-shadow .25s ease}
+.btn-wa-rodape:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.28)}
+.btn-wa-rodape:active{transform:scale(.96)}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
 <div class="container">
+<div class="faixa">
 <h1 id="nomeLoja">Pet Shop</h1>
+<div class="faixa-chips"><div class="status-online"><span class="bolinha-online"></span>Online agora</div><div class="aviso-entrega">🚚 Entrega rápida</div></div>
 <p class="subtitulo" id="sub">Escolha os produtos e faça seu pedido pelo WhatsApp 🐾</p>
+</div>
 <div class="abas"><button data-a="loja" class="on">Produtos</button><button data-a="banho">Banho e tosa</button></div>
-<a href="#dadosPedido" class="atalho-dados" id="irDadosPedido" role="button" aria-label="Arraste esta bolinha para qualquer lugar. Toque para ir aos seus dados." title="Arraste para mover; toque para ir aos seus dados">🛒<small>Meus dados</small></a>
+<a href="#dadosPedido" class="atalho-dados" id="irDadosPedido" role="button" aria-label="Arraste esta bolinha para qualquer lugar. Toque para ir aos seus dados." title="Arraste para mover; toque para ir aos seus dados"><span class="emoji-carrinho">🛒</span><span class="badge-carrinho" id="badgeCarrinho">0</span><small>Meus dados</small></a>
 
 <div id="loja">
  <div class="filtros"><input id="busca" placeholder="Buscar produto..."><select id="cat"></select></div>
+ <div class="chips" id="chips"></div>
  <div class="produtos" id="produtos"></div>
  <div class="formulario" id="dadosPedido">
   <h2>Seus dados</h2>
@@ -95,6 +298,7 @@ input,select{width:100%;padding:12px;border:1px solid #aaa;border-radius:8px;fon
 </div>
 
 <div id="banho" class="esconder">
+ <div class="aviso-banho"><span class="aviso-banho-ico">🕘</span><div><strong>Horário de atendimento</strong><br>Terça a sábado • 09h às 11h e 13h às 15h<br><small>Os agendamentos são confirmados pelo WhatsApp.</small></div></div>
  <div class="card"><h2>Nossos serviços</h2><p>Confira cada serviço e seu preço.</p><div id="servicos" class="servicos-grade"></div></div>
  <div class="card"><h2>Agendar pelo WhatsApp</h2>
   <label>Seu nome</label><input id="bN"><label>Nome do pet</label><input id="bP"><label>Raça e porte</label><input id="bR">
@@ -103,6 +307,12 @@ input,select{width:100%;padding:12px;border:1px solid #aaa;border-radius:8px;fon
 </div>
 
 <div id="admin" class="esconder"></div>
+<footer class="rodape-info" id="rodapeInfo">
+ <div class="rodape-nome" id="rodapeNome">🐾 Meu Pet Shop</div>
+ <div class="rodape-linha" id="rodapeEnd"></div>
+ <div class="rodape-linha" id="rodapeHor"></div>
+ <a class="btn-wa-rodape" id="rodapeWa" href="#" target="_blank" rel="noopener">💬 Chamar no WhatsApp</a>
+</footer>
 <p class="rodape"><a href="#" id="goDadosLoja" style="display:inline-block;margin-right:14px;text-decoration:none;color:#0b4f5c;font-weight:bold">↓ Dados da Loja</a><a href="#" id="abrirAdmin">Área do lojista</a></p>
 </div>
 
@@ -368,6 +578,65 @@ if(location.hash=="#admin")show("admin");
 fetch("dados.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.prod){S=d;fix()}
 if(GH){try{const dr=JSON.parse(localStorage.getItem("petshop_draft"));if(dr&&dr.prod){S=dr;fix();dirty=true}}catch(e){}}
 render()}).catch(()=>{});
+</script>
+<script>
+/* ---------- EXTRAS VISUAIS (não altera a lógica acima) ---------- */
+/* Botões de categoria */
+(()=>{
+  const ICO=["🐶","🐱","🐕","🐈","🥫","🦴","🐹","🦜","🎀","🎾","🧶","💊","🛁","✂️","🌱"];
+  const box=$("chips");
+  const lista=[["","🐾 Todos"]].concat(CATS.map((x,i)=>[x[0],(ICO[i]||"🐾")+" "+x[0]]));
+  box.innerHTML=lista.map(([v,t])=>`<button type="button" class="chip${v===fc?" on":""}" data-chip="${esc(v)}">${esc(t)}</button>`).join("");
+  box.addEventListener("click",e=>{
+    const b=e.target.closest(".chip");if(!b)return;
+    fc=b.dataset.chip;$("cat").value=fc;
+    box.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));
+    produtos();
+    b.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+  });
+})();
+
+/* Carrinho: contador e animações */
+(()=>{
+  const badge=$("badgeCarrinho"),emo=document.querySelector(".emoji-carrinho");
+  const atualizar=()=>{const n=Object.values(cart).reduce((a,b)=>a+(b>0?b:0),0);badge.textContent=n>99?"99+":n;badge.classList.toggle("on",n>0)};
+  const anim=(el,cls)=>{if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)};
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-m]");if(!b)return;
+    atualizar();anim(b,"toque");anim($("q"+b.dataset.m),"pop");
+    if(+b.dataset.v>0){anim(emo,"pulo");anim(badge,"pop")}
+  });
+  atualizar();
+})();
+
+/* Ícones nos serviços sem foto */
+(()=>{
+  const alvo=$("servicos");
+  const ajustar=()=>{
+    alvo.querySelectorAll(".serv-card").forEach(c=>{
+      const ph=c.querySelector(".serv-sem-foto");if(!ph)return;
+      const n=(c.querySelector(".serv-card-nome")?.textContent||"").toLocaleLowerCase("pt-BR");
+      const ico=/higi/.test(n)?"🧼":/tosa/.test(n)?"✂️":/banho/.test(n)?"🛁":/unha/.test(n)?"💅":"🐾";
+      if(ph.textContent!==ico)ph.textContent=ico;
+    });
+  };
+  new MutationObserver(ajustar).observe(alvo,{childList:true,subtree:true});
+  ajustar();
+})();
+
+/* Rodapé com dados da loja */
+(()=>{
+  const preencher=()=>{
+    const c=S.cfg;
+    $("rodapeNome").textContent="🐾 "+c.loja;
+    const e=$("rodapeEnd"),h=$("rodapeHor");
+    e.textContent=c.end?"📍 "+c.end:"";e.classList.toggle("esconder",!c.end);
+    h.textContent=c.hor?"🕘 "+c.hor:"";h.classList.toggle("esconder",!c.hor);
+    $("rodapeWa").href=wa("Olá! Vim pelo site 🐾");
+  };
+  const h0=head;head=function(){h0();preencher()};
+  preencher();
+})();
 </script>
 </body>
 </html>
