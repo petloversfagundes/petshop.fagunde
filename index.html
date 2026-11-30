@@ -221,15 +221,6 @@ input:focus,select:focus{outline:none;border-color:#1a9aae;box-shadow:0 0 0 4px 
 .aviso-entrega{display:flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);font-size:13px;font-weight:bold;color:#fff;animation:descer .7s ease .15s both}
 @media(max-width:500px){.faixa h1{font-size:27px}.faixa{padding:22px 14px 18px}}
 
-/* ===== 2. Botões de categoria com rolagem lateral ===== */
-.filtros #cat{display:none}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 -2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;animation:subir .6s ease .25s both}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;scroll-snap-align:start;padding:9px 15px;border:none;border-radius:999px;background:#fff;color:#0b4f5c;font-size:14px;font-weight:bold;white-space:nowrap;cursor:pointer;box-shadow:0 2px 8px rgba(11,79,92,.12);transition:transform .2s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
-.chip:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(11,79,92,.2)}
-.chip:active{transform:scale(.95)}
-.chip.on{background:linear-gradient(135deg,#0b4f5c,#1a9aae);color:#fff;box-shadow:0 6px 16px rgba(11,79,92,.35)}
-
 /* ===== 3 e 5. Selo Pix e preço em destaque nos cartões ===== */
 .foto::after{content:"💚 Pix";position:absolute;top:8px;left:8px;z-index:2;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.93);color:#08752b;font-size:11px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,.15);pointer-events:none}
 .preco{display:inline-block;padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,#fff4dc,#ffe3a8);color:#0b4f5c;box-shadow:0 2px 6px rgba(242,169,59,.25)}
@@ -280,7 +271,6 @@ input:focus,select:focus{outline:none;border-color:#1a9aae;box-shadow:0 0 0 4px 
 
 <div id="loja">
  <div class="filtros"><input id="busca" placeholder="Buscar produto..."><select id="cat"></select></div>
- <div class="chips" id="chips"></div>
  <div class="produtos" id="produtos"></div>
  <div class="formulario" id="dadosPedido">
   <h2>Seus dados</h2>
@@ -581,21 +571,6 @@ render()}).catch(()=>{});
 </script>
 <script>
 /* ---------- EXTRAS VISUAIS (não altera a lógica acima) ---------- */
-/* Botões de categoria */
-(()=>{
-  const ICO=["🐶","🐱","🐕","🐈","🥫","🦴","🐹","🦜","🎀","🎾","🧶","💊","🛁","✂️","🌱"];
-  const box=$("chips");
-  const lista=[["","🐾 Todos"]].concat(CATS.map((x,i)=>[x[0],(ICO[i]||"🐾")+" "+x[0]]));
-  box.innerHTML=lista.map(([v,t])=>`<button type="button" class="chip${v===fc?" on":""}" data-chip="${esc(v)}">${esc(t)}</button>`).join("");
-  box.addEventListener("click",e=>{
-    const b=e.target.closest(".chip");if(!b)return;
-    fc=b.dataset.chip;$("cat").value=fc;
-    box.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));
-    produtos();
-    b.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
-  });
-})();
-
 /* Carrinho: contador e animações */
 (()=>{
   const badge=$("badgeCarrinho"),emo=document.querySelector(".emoji-carrinho");
